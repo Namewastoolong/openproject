@@ -1695,8 +1695,6 @@ en:
             title: "Create 'JiraMember' project role"
           JiraCreateProjectVersionsJob:
             title: "Create versions for '%{jira_project_name}'"
-          JiraCreateProjectWorkPackageAttachmentsJob:
-            title: "Download work package attachments for '%{jira_project_name}'"
           JiraCreateProjectWorkPackagesJob:
             title: "Create work packages for '%{jira_project_name}'"
           JiraCreateUsersJob:

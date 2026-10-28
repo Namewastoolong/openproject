@@ -110,15 +110,6 @@ module Import
             end
           end
         elsif batch.properties[:stage] == 8
-          Rails.logger.info "Starting stage 9"
-          batch.enqueue(stage: 9) do
-            Import::JiraProject.where(jira_import_id: jira_import.id,
-                                      origin_id: jira_import.project_ids).find_each do |jira_project|
-              Import::JiraCreateProjectWorkPackageAttachmentsJob.set(good_job_labels: ["stage_9"])
-                .perform_later(jira_import.id, jira_project.id)
-            end
-          end
-        elsif batch.properties[:stage] == 9
           Rails.logger.info "Import finished"
           jira_import.transition_to!(:imported)
         end
