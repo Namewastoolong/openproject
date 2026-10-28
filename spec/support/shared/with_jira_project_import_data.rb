@@ -68,11 +68,16 @@ RSpec.shared_context "with jira project import data" do
     Import::JiraCreateProjectWorkPackagesJob.perform_now(jira_import.id, jira_project.id)
   end
 
+  def download_work_package_attachments
+    Import::JiraDownloadProjectWorkPackageAttachmentsJob.perform_now(jira_import.id, jira_project.id)
+  end
+
   # Runs every per-project stage of the import in the order Import::JiraStagedImportJob enqueues them.
   def import_project
     create_project_role
     create_project
     create_work_packages
+    download_work_package_attachments
   end
 end
 
